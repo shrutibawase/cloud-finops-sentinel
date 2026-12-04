@@ -51,9 +51,12 @@ flowchart TB
 
 ## 🚀 Key FinOps Capabilities
 
-1. **Automated Storage & Network Waste Reaper**:
-   - Identifies orphaned managed disks, unattached volume snapshots, and unassociated public IPs.
-   - Respects retention tags (`SkipReap=true`) and supports safe `--dry-run` simulation before execution.
+1. **Multi-Cloud Discovery & Storage/Network Waste Engine (`sentinel/`)**:
+   - **Disk & EBS Scanner (`DiskScanner`)**: Detects orphaned Azure Managed Disks and AWS EBS (`gp3`) volumes beyond idle grace thresholds.
+   - **Public IP & EIP Scanner (`IPScanner`)**: Identifies unassociated static IPv4 addresses across Azure & AWS.
+   - **Aged Snapshot Scanner (`SnapshotScanner`)**: Flags disk/EBS snapshots exceeding 90-day retention policies while respecting `SkipReap=true` compliance holds.
+   - **Idle Gateway & Load Balancer Scanner (`LoadBalancerScanner`)**: Discovers zero-target Application Gateways, ALBs, and NAT Gateways incurring fixed hourly charges.
+   - **Unified Discovery Orchestrator (`MultiCloudDiscoveryEngine`)** & centralized **Pricing Catalog (`MultiCloudPricingCatalog`)**.
 2. **Compute Rightsizing via Utilization Percentiles**:
    - Analyzes 30-day CPU and RAM metrics (P95/P99).
    - Recommends optimal Azure / AWS SKUs (e.g. converting `Standard_D8s_v5` to `Standard_D4s_v5`), yielding immediate 50%+ compute savings per instance.
@@ -75,10 +78,17 @@ cd cloud-finops-sentinel
 pip install -r requirements.txt
 ```
 
-### 2. Run Comprehensive FinOps Audit
+### 2. Run Comprehensive FinOps Audit & Unit Tests
 ```bash
 python cli.py
+python -m unittest discover tests -v
 ```
+
+---
+
+## 📖 Architecture Guides
+
+- [Multi-Cloud FinOps Discovery & Pricing Architecture](docs/multi-cloud-discovery-architecture.md)
 
 ---
 
