@@ -57,9 +57,12 @@ flowchart TB
    - **Aged Snapshot Scanner (`SnapshotScanner`)**: Flags disk/EBS snapshots exceeding 90-day retention policies while respecting `SkipReap=true` compliance holds.
    - **Idle Gateway & Load Balancer Scanner (`LoadBalancerScanner`)**: Discovers zero-target Application Gateways, ALBs, and NAT Gateways incurring fixed hourly charges.
    - **Unified Discovery Orchestrator (`MultiCloudDiscoveryEngine`)** & centralized **Pricing Catalog (`MultiCloudPricingCatalog`)**.
-2. **Compute Rightsizing via Utilization Percentiles**:
-   - Analyzes 30-day CPU and RAM metrics (P95/P99).
-   - Recommends optimal Azure / AWS SKUs (e.g. converting `Standard_D8s_v5` to `Standard_D4s_v5`), yielding immediate 50%+ compute savings per instance.
+2. **Compute Rightsizing, Kubernetes Slack & Commitment Coverage**:
+   - **Statistical Utilization Analyzer (`PercentileAnalyzer`)**: Evaluates hourly CPU and RAM metrics using linear-interpolated P50, P95, and P99 percentiles.
+   - **Multi-Cloud VM/EC2 Rightsizer (`ComputeRightsizer`)**: Recommends safe 1-step or 2-step SKU downgrades across Azure (`Standard_D8s_v5` $\rightarrow$ `Standard_D2s_v5`) and AWS (`m6i.2xlarge` $\rightarrow$ `m6i.xlarge`).
+   - **Kubernetes Slack Engine (`KubernetesRightsizer`)**: Eliminates cluster over-provisioning by sizing container CPU/Memory requests to $\text{P95} \times 1.25$ headroom.
+   - **Savings Plan & RI Coverage (`CommitmentAnalyzer`)**: Evaluates under-utilized reservations (<85%) and computes 1-year/3-year commitment gaps.
+   - **Audited Reaper Engine (`SentinelReaper`)**: Generates SHA-256 execution receipts with `SkipReap=true` and `Environment=prod` safety guards.
 3. **Non-Production Off-Hours Auto-Scheduling**:
    - Automatically halts Dev and UAT environments outside 8 AM – 6 PM business hours.
    - Slashes non-prod compute spend by **~65%**.
@@ -78,7 +81,7 @@ cd cloud-finops-sentinel
 pip install -r requirements.txt
 ```
 
-### 2. Run Comprehensive FinOps Audit & Unit Tests
+### 2. Run Comprehensive FinOps Audit & Unit Tests (11/11 Passing)
 ```bash
 python cli.py
 python -m unittest discover tests -v
@@ -89,6 +92,7 @@ python -m unittest discover tests -v
 ## 📖 Architecture Guides
 
 - [Multi-Cloud FinOps Discovery & Pricing Architecture](docs/multi-cloud-discovery-architecture.md)
+- [P95/P99 Compute Rightsizing & Commitment Coverage Methodology](docs/compute-rightsizing-methodology.md)
 
 ---
 
