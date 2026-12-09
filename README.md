@@ -63,9 +63,11 @@ flowchart TB
    - **Kubernetes Slack Engine (`KubernetesRightsizer`)**: Eliminates cluster over-provisioning by sizing container CPU/Memory requests to $\text{P95} \times 1.25$ headroom.
    - **Savings Plan & RI Coverage (`CommitmentAnalyzer`)**: Evaluates under-utilized reservations (<85%) and computes 1-year/3-year commitment gaps.
    - **Audited Reaper Engine (`SentinelReaper`)**: Generates SHA-256 execution receipts with `SkipReap=true` and `Environment=prod` safety guards.
-3. **Non-Production Off-Hours Auto-Scheduling**:
-   - Automatically halts Dev and UAT environments outside 8 AM – 6 PM business hours.
-   - Slashes non-prod compute spend by **~65%**.
+3. **Automated Off-Hours Scheduling, Spot Allocation & Anomaly Forecasting**:
+   - **Business Calendar & Freeze Windows (`BusinessCalendar`, `EnvironmentScheduler`)**: Enforces working-hour schedules (`8 AM – 6 PM`), corporate holidays, release freeze windows, `AutoShutdown=false` tags, and strict `prod` protection (~70.2% non-prod savings potential).
+   - **Spot & Preemptible Allocator (`SpotAllocator`)**: Places stateless node pools on an **80% Spot / 20% On-Demand** hybrid split while enforcing a `<=10%` regional eviction cap.
+   - **Spend Anomaly Detector (`SpendAnomalyDetector`)**: Z-Score ($z \ge 2.5$) + EWMA daily spend monitor catching runaway GPU or NAT egress cost spikes within 24 hours.
+   - **12-Month Cost Forecast Simulator (`CostForecastSimulator`)**: Projects unmitigated run-rate vs. Sentinel-optimized OPEX savings trajectories.
 4. **Shift-Left Budget Enforcement (Infracost CI/CD)**:
    - Evaluates pull request infrastructure changes before provisioning.
    - Automatically posts cost breakdowns in GitHub PR comments and blocks builds that exceed assigned financial thresholds.
@@ -81,9 +83,16 @@ cd cloud-finops-sentinel
 pip install -r requirements.txt
 ```
 
-### 2. Run Comprehensive FinOps Audit & Unit Tests (11/11 Passing)
+### 2. Run Comprehensive FinOps Audit & Unit Tests (16/16 Passing)
 ```bash
+# Executive terminal audit report
 python cli.py
+
+# Machine-readable CI audit JSON or cloud-filtered run
+python cli.py --json
+python cli.py --cloud azure
+
+# Run full unit test suite
 python -m unittest discover tests -v
 ```
 
@@ -93,6 +102,7 @@ python -m unittest discover tests -v
 
 - [Multi-Cloud FinOps Discovery & Pricing Architecture](docs/multi-cloud-discovery-architecture.md)
 - [P95/P99 Compute Rightsizing & Commitment Coverage Methodology](docs/compute-rightsizing-methodology.md)
+- [Automated Scheduling, Spot Allocation, Anomaly Detection & OPEX Forecasting Guide](docs/scheduling-and-forecasting-guide.md)
 
 ---
 
