@@ -68,9 +68,11 @@ flowchart TB
    - **Spot & Preemptible Allocator (`SpotAllocator`)**: Places stateless node pools on an **80% Spot / 20% On-Demand** hybrid split while enforcing a `<=10%` regional eviction cap.
    - **Spend Anomaly Detector (`SpendAnomalyDetector`)**: Z-Score ($z \ge 2.5$) + EWMA daily spend monitor catching runaway GPU or NAT egress cost spikes within 24 hours.
    - **12-Month Cost Forecast Simulator (`CostForecastSimulator`)**: Projects unmitigated run-rate vs. Sentinel-optimized OPEX savings trajectories.
-4. **Shift-Left Budget Enforcement (Infracost CI/CD)**:
-   - Evaluates pull request infrastructure changes before provisioning.
-   - Automatically posts cost breakdowns in GitHub PR comments and blocks builds that exceed assigned financial thresholds.
+4. **Shift-Left Budget Enforcement, Tag Governance & Chargeback (`sentinel/governance/`)**:
+   - **Infracost PR Budget Gate (`BudgetGateEvaluator`)**: Enforces declarative policies (`policies/finops_guardrails.json`) with `PASS` / `WARN ($250)` / `BLOCK ($500)` thresholds and prohibits costly GPU SKUs in non-prod.
+   - **Tag Compliance Auditor (`TagComplianceAuditor`)**: Enforces mandatory `CostCenter`, `Environment`, and `Owner` tags within a 5% untagged shadow-spend ceiling.
+   - **Chargeback Ledger (`ChargebackLedger`)**: Attributes direct billing and proportionally distributes shared platform overhead by department.
+   - **PR Guardrail Commenter (`PRCostCommentBuilder`)**: Renders executive Markdown cost diffs and blocking policy findings directly in GitHub PRs.
 
 ---
 
@@ -83,7 +85,7 @@ cd cloud-finops-sentinel
 pip install -r requirements.txt
 ```
 
-### 2. Run Comprehensive FinOps Audit & Unit Tests (16/16 Passing)
+### 2. Run Comprehensive FinOps Audit & Unit Tests (21/21 Passing)
 ```bash
 # Executive terminal audit report
 python cli.py
@@ -103,6 +105,7 @@ python -m unittest discover tests -v
 - [Multi-Cloud FinOps Discovery & Pricing Architecture](docs/multi-cloud-discovery-architecture.md)
 - [P95/P99 Compute Rightsizing & Commitment Coverage Methodology](docs/compute-rightsizing-methodology.md)
 - [Automated Scheduling, Spot Allocation, Anomaly Detection & OPEX Forecasting Guide](docs/scheduling-and-forecasting-guide.md)
+- [Shift-Left FinOps Governance, PR Budget Gates & Chargeback Guide](docs/shift-left-governance-and-chargeback.md)
 
 ---
 
