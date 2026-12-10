@@ -10,18 +10,26 @@ permissions:
 
 jobs:
   infracost-gate:
-    name: "Evaluate Infracost Budget Impact"
+    name: "Evaluate Infracost & Guardrail Policy Gate"
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
+
+      - name: Setup Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
 
       - name: Setup Infracost
         uses: infracost/actions/setup@v3
         with:
           api-key: ${{ secrets.INFRACOST_API_KEY }}
 
-      - name: Run Infracost Analysis
+      - name: Run Infracost Breakdown & Comment on PR
+        if: env.INFRACOST_API_KEY != ''
+        env:
+          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
         run: |
           infracost breakdown --path . --format=json --out-file=/tmp/infracost.json
           infracost comment github --path=/tmp/infracost.json \
@@ -29,3 +37,11 @@ jobs:
                                    --github-token=${{ secrets.GITHUB_TOKEN }} \
                                    --pull-request=${{ github.event.pull_request.number }} \
                                    --behavior=update
+          python -m sentinel.governance.budget_gate --infracost-json /tmp/infracost.json --env nonprod
+
+      - name: Run Guardrail Policy Self-Check (Fallback without Infracost key)
+        if: env.INFRACOST_API_KEY == ''
+        env:
+          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
+        run: |
+          python -m unittest tests/test_governance.py -v
