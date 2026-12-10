@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "owner": "Shruti Bawase",
+  "required_tags": ["CostCenter", "Environment", "Owner"],
+  "pr_monthly_delta_warn_usd": 250.0,
+  "pr_monthly_delta_block_usd": 500.0,
+  "disallowed_nonprod_skus": [
+    "Standard_NC24ads_A100_v4",
+    "Standard_ND96asr_v4",
+    "Standard_M128ms",
+    "p4d.24xlarge",
+    "g5.12xlarge"
+  ],
+  "max_untagged_spend_pct": 5.0
+}
