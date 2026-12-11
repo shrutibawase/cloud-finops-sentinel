@@ -1,0 +1,17 @@
+apiVersion: v2
+name: finops-sentinel
+description: Enterprise FinOps Sentinel Helm Chart (Prometheus Exporter Deployment + Scheduled Dry-Run Audit CronJob).
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - finops
+  - cost-optimization
+  - azure
+  - aws
+  - prometheus
+maintainers:
+  - name: Shruti Bawase
+    email: shrutibawase01@gmail.com
+sources:
+  - https://github.com/shrutibawase/cloud-finops-sentinel
