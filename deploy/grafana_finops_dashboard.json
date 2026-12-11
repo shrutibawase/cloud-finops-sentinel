@@ -1,0 +1,66 @@
+{
+  "editable": true,
+  "graphTooltip": 1,
+  "id": null,
+  "panels": [
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": { "defaults": { "unit": "currencyUSD" } },
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 0 },
+      "id": 1,
+      "targets": [{ "expr": "finops_total_monthly_savings_usd", "refId": "A" }],
+      "title": "Total Recurring Monthly Savings",
+      "type": "stat"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": { "defaults": { "unit": "currencyUSD" } },
+      "gridPos": { "h": 6, "w": 6, "x": 6, "y": 0 },
+      "id": 2,
+      "targets": [{ "expr": "finops_12m_cumulative_savings_usd", "refId": "A" }],
+      "title": "12-Month Cumulative Forecast Savings",
+      "type": "stat"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": { "defaults": { "unit": "percent" } },
+      "gridPos": { "h": 6, "w": 6, "x": 12, "y": 0 },
+      "id": 3,
+      "targets": [{ "expr": "finops_opex_reduction_pct", "refId": "A" }],
+      "title": "Projected Cloud OPEX Reduction",
+      "type": "gauge"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": { "defaults": { "unit": "none" } },
+      "gridPos": { "h": 6, "w": 6, "x": 18, "y": 0 },
+      "id": 4,
+      "targets": [{ "expr": "finops_anomaly_zscore", "legendFormat": "{{service}}", "refId": "A" }],
+      "title": "Spend Anomaly Detector (Z-Score)",
+      "type": "stat"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": { "defaults": { "unit": "currencyUSD" } },
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 6 },
+      "id": 5,
+      "targets": [
+        {
+          "expr": "finops_monthly_waste_by_cloud_usd",
+          "legendFormat": "{{cloud}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Orphaned Resource Monthly Waste by Cloud Provider",
+      "type": "barchart"
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 38,
+  "style": "dark",
+  "tags": ["finops", "azure", "aws", "prometheus"],
+  "time": { "from": "now-24h", "to": "now" },
+  "title": "Cloud FinOps Sentinel - Executive OPEX & Anomaly Command",
+  "uid": "cloud-finops-sentinel-v1",
+  "version": 1
+}
